@@ -15,7 +15,3 @@ The app requires camera access for hand tracking. The optional accessibility ser
 
 ## Notes
 The included hand-tracking model is downloaded during CI rather than committed to this repository. The app source is organized under `app/src/main`.
-
-
-## Air Control update
-The accessibility service now displays a floating cursor overlay. Open the app, tap **Enable Air Control**, enable AETHER-X in Android Accessibility settings, then return to the app. Use the index finger to move the cursor, pinch to tap, and horizontal swipe gestures to navigate. Test all controls on the target phone before presenting.

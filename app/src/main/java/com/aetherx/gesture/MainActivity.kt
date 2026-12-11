@@ -85,7 +85,21 @@ class MainActivity : AppCompatActivity(), HandLandmarkerHelper.LandmarkerListene
         else cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    override fun onResume() {\n        super.onResume()\n        updateControlButton()\n    }\n\n    private fun updateControlButton() {\n        val enabled = AirControlService.instance != null\n        toggleControlBtn.text = when {\n            !enabled -> "Enable Air Control"\n            isControlActive -> "Stop Control"\n            else -> "Start Control"\n        }\n    }\n\n    private fun startCameraPipeline() {
+    override fun onResume() {
+        super.onResume()
+        updateControlButton()
+    }
+
+    private fun updateControlButton() {
+        val enabled = AirControlService.instance != null
+        toggleControlBtn.text = when {
+            !enabled -> "Enable Air Control"
+            isControlActive -> "Stop Control"
+            else -> "Start Control"
+        }
+    }
+
+    private fun startCameraPipeline() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
         cameraProviderFuture.addListener({
             val cameraProvider = cameraProviderFuture.get()
