@@ -1,0 +1,8 @@
+<resources>
+    <string name="aetherx_service_desc">Enables touchless air cursor, pinch-click, and swipe navigation using offline hand tracking.</string>
+    <style name="Theme.AetherX" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:statusBarColor">#050811</item>
+        <item name="android:navigationBarColor">#050811</item>
+        <item name="colorPrimary">#22D3EE</item>
+    </style>
+</resources>
