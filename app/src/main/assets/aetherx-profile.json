@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "exportedFrom": "AETHER-X Control Console",
+  "settings": {
+    "cameraFacing": "user",
+    "cameraDeviceId": "",
+    "sensitivity": 0.68,
+    "trackingSpeed": 0.62,
+    "handPreference": "BOTH",
+    "maxHands": 2,
+    "soundEffects": true,
+    "vibration": true,
+    "showLandmarks": true,
+    "showConnections": true,
+    "showHudOverlay": true,
+    "airCursorEnabled": true,
+    "mirrorFrontCamera": true,
+    "themeAccent": "cyan",
+    "gestureMappings": {
+      "OPEN_PALM": "START_ACTIVATE",
+      "CLOSED_FIST": "STOP_DEACTIVATE",
+      "THUMBS_UP": "CONFIRM",
+      "THUMBS_DOWN": "CANCEL",
+      "VICTORY_SIGN": "SPECIAL_MODE",
+      "INDEX_FINGER": "CURSOR_CONTROL",
+      "PINCH": "SELECT_CLICK",
+      "SWIPE_LEFT": "PREVIOUS",
+      "SWIPE_RIGHT": "NEXT"
+    }
+  }
+}
