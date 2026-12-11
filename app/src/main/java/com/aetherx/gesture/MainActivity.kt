@@ -1,14 +1,17 @@
 package com.aetherx.gesture
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.provider.Settings
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.CameraSelector
@@ -63,8 +66,13 @@ class MainActivity : AppCompatActivity(), HandLandmarkerHelper.LandmarkerListene
         gestureClassifier = GestureClassifier()
         lifecycleScope.launch { syncRepository.profileFlow.collect { activeProfile = it } }
         toggleControlBtn.setOnClickListener {
-            isControlActive = !isControlActive
-            toggleControlBtn.text = if (isControlActive) "Stop Control" else "Start Control"
+            if (AirControlService.instance == null) {
+                Toast.makeText(this, "Enable AETHER-X in Accessibility settings, then return here", Toast.LENGTH_LONG).show()
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            } else {
+                isControlActive = !isControlActive
+                updateControlButton()
+            }
         }
         switchCameraBtn.setOnClickListener {
             lensFacing = if (lensFacing == CameraSelector.LENS_FACING_FRONT)
@@ -77,7 +85,7 @@ class MainActivity : AppCompatActivity(), HandLandmarkerHelper.LandmarkerListene
         else cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    private fun startCameraPipeline() {
+    override fun onResume() {\n        super.onResume()\n        updateControlButton()\n    }\n\n    private fun updateControlButton() {\n        val enabled = AirControlService.instance != null\n        toggleControlBtn.text = when {\n            !enabled -> "Enable Air Control"\n            isControlActive -> "Stop Control"\n            else -> "Start Control"\n        }\n    }\n\n    private fun startCameraPipeline() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
         cameraProviderFuture.addListener({
             val cameraProvider = cameraProviderFuture.get()
